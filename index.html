@@ -1,1 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Formulário de inscrição — Trilhas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="aparencia.css" />
+</head>
+<body>
+  <div class="pagina">
+    <main class="cartao-inscricao">
+      <div class="cartao-inscricao__conteudo">
+        <header class="cabecalho">
+          <h1 class="cabecalho__titulo">Formulário de inscrição</h1>
+          <p class="cabecalho__descricao">
+            Preencha os dados abaixo para fazer sua inscrição no Programa Trilhas.
+          </p>
+        </header>
 
+        <form class="formulario" id="formInscricao" novalidate>
+          <fieldset class="grupo-campos">
+            <legend class="grupo-campos__legenda">Informações do participante</legend>
+
+            <div class="campo">
+              <label class="campo__rotulo" for="campoNome">Nome completo</label>
+              <input
+                class="campo__entrada"
+                type="text"
+                id="campoNome"
+                name="nome"
+                placeholder="Maria Silva"
+                autocomplete="name"
+              />
+              <small class="campo__erro" data-erro-for="campoNome"></small>
+            </div>
+
+            <div class="campo">
+              <label class="campo__rotulo" for="campoNascimento">Data de nascimento</label>
+              <input
+                class="campo__entrada"
+                type="text"
+                id="campoNascimento"
+                name="nascimento"
+                inputmode="numeric"
+                maxlength="10"
+                placeholder="06/05/2000"
+              />
+              <small class="campo__erro" data-erro-for="campoNascimento"></small>
+            </div>
+
+            <div class="campo">
+              <label class="campo__rotulo" for="campoCpf">CPF</label>
+              <input
+                class="campo__entrada"
+                type="text"
+                id="campoCpf"
+                name="cpf"
+                inputmode="numeric"
+                maxlength="14"
+                placeholder="123.456.789-00"
+              />
+              <small class="campo__erro" data-erro-for="campoCpf"></small>
+            </div>
+
+            <div class="campo">
+              <label class="campo__rotulo" for="campoSexo">Sexo</label>
+              <select class="campo__entrada" id="campoSexo" name="sexo">
+                <option value="Feminino" selected>Feminino</option>
+                <option value="Masculino">Masculino</option>
+                <option value="Outro">Outro</option>
+                <option value="Prefiro não informar">Prefiro não informar</option>
+              </select>
+            </div>
+
+            <div class="campo">
+              <label class="campo__rotulo" for="campoEmail">E-mail</label>
+              <input
+                class="campo__entrada"
+                type="email"
+                id="campoEmail"
+                name="email"
+                placeholder="daianesilva@gmail.com"
+                autocomplete="email"
+              />
+              <small class="campo__erro" data-erro-for="campoEmail"></small>
+            </div>
+
+            <div class="campo">
+              <label class="campo__rotulo" for="campoTelefone">Telefone</label>
+              <input
+                class="campo__entrada"
+                type="tel"
+                id="campoTelefone"
+                name="telefone"
+                inputmode="numeric"
+                maxlength="15"
+                placeholder="9888"
+                autocomplete="tel"
+              />
+              <small class="campo__erro" data-erro-for="campoTelefone"></small>
+            </div>
+          </fieldset>
+
+          <div class="aceite">
+            <label class="aceite__rotulo" for="campoTermos">
+              <input class="aceite__checkbox" type="checkbox" id="campoTermos" name="termos" />
+              <span>
+                Declaro que li e concordo com os
+                <a href="#" class="aceite__link">Termos e Condições</a> e com a
+                <a href="#" class="aceite__link">Política de Privacidade</a>.
+              </span>
+            </label>
+            <small class="campo__erro" data-erro-for="campoTermos"></small>
+          </div>
+
+          <p class="mensagem-status" id="statusFormulario" role="status"></p>
+
+          <div class="acoes">
+            <button type="reset" class="botao botao--contorno" id="botaoCancelar">
+              Cancelar
+            </button>
+            <button type="submit" class="botao botao--solido" id="botaoEnviar">
+              Fazer inscrição
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <aside class="cartao-inscricao__banner" aria-label="Ilustração do Programa Trilhas">
+        <div class="marca-trilhas">
+          <!-- Substitua pelo asset exportado do Figma em assets/ilustracao-figma.png ou .svg se tiver -->
+          <img
+            src="assets/ilustracao-figma.svg"
+            alt="Ilustração de estudante com livros, computador portátil e lápis"
+            class="marca-trilhas__imagem"
+            onerror="this.style.display='none'"
+          />
+          <div class="marca-trilhas__rodape">
+            <span class="marca-trilhas__icone">@</span>
+            <strong class="marca-trilhas__nome">trilhas</strong>
+            <span class="marca-trilhas__divisor">|</span>
+            <div class="marca-trilhas__instituicao">
+              <span class="marca-trilhas__inova">INOVA</span>
+              <small class="marca-trilhas__estado">Maranhão</small>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="validador.js"></script>
+</body>
+</html>
