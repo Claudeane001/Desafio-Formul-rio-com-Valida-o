@@ -1,15 +1,16 @@
+﻿
 :root {
-    --cor-fundo: #232323;
-    --cor-superficie: #ffffff;
-  --cor-banner: #1e35a8;
-  --cor-primaria: #e43a12;
-  --cor-primaria-hover: #c52f0c;
-  --cor-texto: #27272a;
-  --cor-texto-suave: #52525b;
-  --cor-borda: #d4d4d8;
-  --cor-erro: #dc2626;
-  --cor-sucesso: #15803d;
-  --raio: 6px;
+    --cor-fundo: #292044;
+    --cor-superficie: #352951;
+    --cor-banner: #211936;
+    --cor-primaria: #d4af62;
+    --cor-primaria-hover: #b99145;
+    --cor-texto: #f4efff;
+    --cor-texto-suave: #c5badc;
+    --cor-borda: #c6a45c;
+    --cor-erro: #ff7373;
+    --cor-sucesso: #91d6a4;
+    --raio: 14px;
 }
 
 * {
@@ -19,7 +20,7 @@
 }
 
 body {
-  font-family: "Poppins", sans-serif;
+  font-family: "Georgia", "Times New Roman", serif;
   background-color: var(--cor-fundo);
   color: var(--cor-texto);
   line-height: 1.45;
@@ -38,7 +39,11 @@ body {
   background: var(--cor-superficie);
   display: grid;
   grid-template-columns: 1fr 1fr;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+  border: 2px solid var(--cor-borda);
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.4),
+              0 0 18px rgba(212, 175, 98, 0.12);
 }
 
 .cartao-inscricao__conteudo {
@@ -50,14 +55,15 @@ body {
 }
 
 .cabecalho__titulo {
-  font-size: 1.45rem;
-  font-weight: 600;
-  color: #18181b;
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: #f0d99e;
   margin-bottom: 4px;
+  text-shadow: 2px 3px 5px rgba(0, 0, 0, 0.4);
 }
 
 .cabecalho__descricao {
-  font-size: 0.78rem;
+  font-size: 0.85rem;
   color: var(--cor-texto-suave);
 }
 
@@ -69,9 +75,9 @@ body {
 }
 
 .grupo-campos__legenda {
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: #18181b;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #f0d99e;
   margin-bottom: 10px;
 }
 
@@ -82,29 +88,31 @@ body {
 }
 
 .campo__rotulo {
-  font-size: 0.75rem;
+  font-size: 0.85rem;
   font-weight: 500;
   color: var(--cor-texto-suave);
 }
 
 .campo__entrada {
   width: 100%;
-  padding: 8px 12px;
+  padding: 10px 14px;
   border: 1px solid var(--cor-borda);
   border-radius: var(--raio);
   font-family: inherit;
-  font-size: 0.84rem;
+  font-size: 0.9rem;
   color: var(--cor-texto);
-  background-color: #ffffff;
+  background-color: #29213d;
+  transition: 0.3s ease;
 }
 
 .campo__entrada::placeholder {
-  color: #a1a1aa;
+  color: #a99cbe;
 }
 
 .campo__entrada:focus {
   outline: none;
-  border-color: var(--cor-primaria);
+  border-color: #f0d99e;
+  box-shadow: 0 0 8px rgba(212, 175, 98, 0.35);
 }
 
 .campo__entrada--invalido {
@@ -112,7 +120,7 @@ body {
 }
 
 .campo__erro {
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   color: var(--cor-erro);
   min-height: 14px;
 }
@@ -125,7 +133,7 @@ body {
   display: flex;
   align-items: flex-start;
   gap: 8px;
-  font-size: 0.74rem;
+  font-size: 0.82rem;
   color: var(--cor-texto-suave);
   cursor: pointer;
 }
@@ -136,15 +144,19 @@ body {
 }
 
 .aceite__link {
-  color: var(--cor-primaria);
+  color: #e4c77f;
   text-decoration: none;
-  font-weight: 500;
+  font-weight: 600;
+}
+
+.aceite__link:hover {
+  text-decoration: underline;
 }
 
 .mensagem-status {
   margin-top: 10px;
-  font-size: 0.8rem;
-  font-weight: 500;
+  font-size: 0.85rem;
+  font-weight: 600;
   color: var(--cor-sucesso);
 }
 
@@ -156,12 +168,13 @@ body {
 }
 
 .botao {
-  padding: 8px 18px;
+  padding: 10px 20px;
   border-radius: var(--raio);
   font-family: inherit;
-  font-size: 0.78rem;
-  font-weight: 500;
+  font-size: 0.85rem;
+  font-weight: 600;
   cursor: pointer;
+  transition: 0.3s ease;
 }
 
 .botao--contorno {
@@ -171,17 +184,19 @@ body {
 }
 
 .botao--contorno:hover {
-  background: rgba(228, 58, 18, 0.06);
+  background: rgba(212, 175, 98, 0.12);
 }
 
 .botao--solido {
   background: var(--cor-primaria);
   border: 1px solid var(--cor-primaria);
-  color: #ffffff;
+  color: #292044;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
 }
 
 .botao--solido:hover {
   background: var(--cor-primaria-hover);
+  transform: translateY(-2px);
 }
 
 .cartao-inscricao__banner {
@@ -190,6 +205,7 @@ body {
   display: grid;
   place-items: center;
   padding: 36px;
+  border-left: 2px solid var(--cor-borda);
 }
 
 .marca-trilhas {
@@ -203,6 +219,7 @@ body {
   max-width: 340px;
   width: 100%;
   height: auto;
+  filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.35));
 }
 
 .marca-trilhas__rodape {
@@ -213,22 +230,26 @@ body {
 
 .marca-trilhas__icone {
   background: var(--cor-primaria);
-  color: #ffffff;
+  color: #292044;
   font-weight: 700;
   font-size: 0.95rem;
-  padding: 2px 7px;
-  border-radius: 5px;
+  padding: 4px 9px;
+  border-radius: 7px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
 }
 
 .marca-trilhas__nome {
-  font-size: 1.4rem;
+  font-size: 1.5rem;
   font-weight: 700;
-  letter-spacing: -0.02em;
+  letter-spacing: 0.02em;
+  color: #f0d99e;
+  text-shadow: 2px 3px 5px rgba(0, 0, 0, 0.4);
 }
 
 .marca-trilhas__divisor {
   opacity: 0.75;
   font-size: 1.2rem;
+  color: var(--cor-primaria);
 }
 
 .marca-trilhas__instituicao {
@@ -256,9 +277,12 @@ body {
   .cartao-inscricao__banner {
     order: -1;
     padding: 28px 20px;
+    border-left: none;
+    border-bottom: 2px solid var(--cor-borda);
   }
 
   .cartao-inscricao__conteudo {
     padding: 28px 20px;
   }
 }
+
